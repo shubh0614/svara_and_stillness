@@ -1,0 +1,46 @@
+{
+  "heading": "Sessions",
+  "intro": "Every session at Svara and Stillness is guided live, with care and intention.\n\nChoose the setting that feels right for you – whether it’s a shared group experience, a private session, or a special gathering. We create the space around the experience you’re looking for, allowing each session to unfold naturally.",
+  "items": [
+    {
+      "name": "Private session",
+      "image": "/images/session-private.jpg",
+      "imageAlt": "The facilitator holding a singing bowl above a person resting with an eye pillow",
+      "details": ["60–75 minutes", "Just you"],
+      "body": "A personalised one-to-one sound experience, shaped around how you feel and what you need that day. We’ll choose the instruments and pace together, creating a calm space for you to pause, listen, and reconnect.\n\nYou can join us in our peaceful space, or, if you prefer, we can bring the experience to your space – allowing you to receive the session in the comfort of your own surroundings.",
+      "tagline": "Your space. Your pace. Your journey within.",
+      "linkText": "Ask about a private session",
+      "whatsappMessage": "Hi, I'd like to ask about a private sound healing session."
+    },
+    {
+      "name": "Group sound bath",
+      "image": "/images/session-group.jpg",
+      "imageAlt": "A group of people lying on mats outdoors during a sound bath",
+      "details": ["75 minutes", "Up to 10–12 people"],
+      "body": "Rest together in a shared space of sound and stillness. Group sessions offer a gentle collective experience, allowing you to pause, breathe, and relax as the soothing sounds fill the space.\n\nWhether you’re joining a small group or gathering with others for a shared experience, simply settle in, surrender to the sound, and allow yourself to reconnect within.",
+      "tagline": "",
+      "linkText": "Ask about group sessions",
+      "whatsappMessage": "Hi, I'd like to ask about the next group sound bath."
+    },
+    {
+      "name": "Couples and family",
+      "image": "/images/session-circle.jpg",
+      "imageAlt": "A facilitator playing crystal bowls for a small seated group",
+      "details": [],
+      "body": "A private sound experience to share with your partner or family. A chance to slow down together, step away from everyday distractions, and simply be present with one another.\n\nNo screens, no conversation – just a quiet space to breathe, listen, relax, and reconnect. An experience you can share, remember, and carry with you beyond the session.",
+      "tagline": "",
+      "linkText": "Ask about a shared session",
+      "whatsappMessage": "Hi, I'd like to ask about a couples or family session."
+    },
+    {
+      "name": "Corporate sessions",
+      "image": "/images/session-workplace.jpg",
+      "imageAlt": "A set of singing bowls arranged in a circle on the floor",
+      "details": ["45 minutes", "Teams of any size"],
+      "body": "We bring the sound experience to your office or offsite.\n\nA simple way for teams to pause, reset, and reconnect during a busy day – ideal for wellbeing days, team gatherings, or after a demanding stretch of work.",
+      "tagline": "",
+      "linkText": "Ask about workplace sessions",
+      "whatsappMessage": "Hi, I'd like to ask about a workplace sound healing session."
+    }
+  ]
+}

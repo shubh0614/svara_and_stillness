@@ -1,0 +1,28 @@
+{
+  "eyebrow": "What you will hear",
+  "heading": "Instruments we play",
+  "intro": "At Svara and Stillness, sound becomes an invitation to pause, breathe, and reconnect.\n\nOur sound journeys are created using a carefully chosen collection of traditional and nature-inspired instruments. Each instrument has its own tone, texture, rhythm, and character – together creating a layered soundscape designed to encourage stillness, relaxation, and mindful presence.",
+  "items": [
+    {
+      "name": "Tibetan full moon chakra bowls",
+      "description": "Hand-hammered Tibetan bowls tuned to chakra tones, with deep, resonant vibrations that gently linger, creating a sense of balance, grounding, and stillness.",
+      "image": "/images/instrument-set.jpg",
+      "imageAlt": "Six Tibetan singing bowls on embroidered cushions around a candle",
+      "wide": true
+    },
+    {
+      "name": "Tingsha",
+      "description": "Small, bright tones that mark the beginning and end of each session.",
+      "image": "/images/instrument-tingsha.jpg",
+      "imageAlt": "A pair of tingsha cymbals in front of a singing bowl on a cushion",
+      "wide": false
+    },
+    {
+      "name": "Chimes",
+      "description": "Soft, shimmering notes that drift through the space like a gentle breeze, carrying you deeper into stillness.",
+      "image": "/images/instrument-chimes.jpg",
+      "imageAlt": "A set of metal chimes hanging from a tree",
+      "wide": false
+    }
+  ]
+}

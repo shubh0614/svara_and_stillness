@@ -1,25 +1,68 @@
 # Svara and Stillness website guide
 
-## Uploading to GoDaddy (cPanel)
+The site is hosted on **Cloudflare Pages** (free, commercial use allowed). Text and photos are edited at **`/admin`**.
+Each time the admin clicks **Publish**, the change is saved to GitHub, and Cloudflare rebuilds the site in about a minute.
 
-1. Log in to GoDaddy, open your hosting plan and choose **cPanel Admin**, then **File Manager**.
-2. Open the `public_html` folder.
-3. Upload everything in this folder **except** `SITE-GUIDE.md` and `svara_logo.jpeg`:
-   `index.html`, `favicon.svg`, `.htaccess`, `robots.txt`, `sitemap.xml`, and the `css`, `js` and `images` folders.
-   (`.htaccess` is a hidden file. In File Manager, open Settings and tick "Show hidden files" to see it.)
-4. Make sure SSL is switched on for svaranstillness.com in GoDaddy, so the site loads on https.
+## How it fits together
 
-## Replacing placeholders
-
-| What | Where |
+| Folder or file | What it is |
 | --- | --- |
-| Photos | Overwrite the files in `images/` using the same names. Portraits (`intro-bowl`, `facilitator`) look best around 960 x 1200. Session photos around 1200 x 900 (landscape). Instrument photos around 1200 x 800. Keep each under about 300 KB. |
-| Enquiry form | Sign up free at web3forms.com with info@svaranstillness.com, then paste the access key into `index.html` where it says `YOUR_WEB3FORMS_ACCESS_KEY`. Until then, the form opens WhatsApp with the visitor's details filled in. |
-| Facilitator name and story | "Your facilitator" section in `index.html` |
-| Session types, durations, group sizes | "Sessions" section in `index.html` (also update the Session dropdown in the form) |
-| Location | Last question in the FAQ |
-| Reschedule policy | "Can I reschedule?" in the FAQ |
+| `content/*.json` | All the wording, photo paths and contact details. The admin panel edits these. |
+| `src/page.mjs` | The page layout. It turns the content into HTML. |
+| `build.mjs` | Builds the finished site into `dist/` (run `node build.mjs`). |
+| `admin/` | The admin panel (Decap CMS). `config.yml` lists the editable fields. |
+| `functions/api/` | The GitHub login for the admin panel (Cloudflare Pages Functions). |
+| `images/uploads/` | Photos uploaded through the admin panel. |
 
-Every placeholder spot has a comment in `index.html` starting with "Replace" or "Update".
+## One-time setup
 
-After changing `css/styles.css` or `js/main.js`, change `?v=1` to `?v=2` where they are linked in `index.html` so returning visitors get the new version.
+### 1. Put the site on Cloudflare Pages
+1. Push this repo to GitHub (`shubh0614/svara_and_stillness`).
+2. Sign up free at dash.cloudflare.com, then go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repo.
+3. Build settings: **Framework preset** None, **Build command** `node build.mjs`, **Build output directory** `dist`.
+4. Deploy. The site goes live at `https://<project>.pages.dev`.
+
+### 2. Turn on the admin login
+1. On GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**.
+   - Homepage URL: `https://svaranstillness.com`
+   - Authorization callback URL: `https://svaranstillness.com/api/callback`
+     (Use the `pages.dev` address instead until the domain is connected. You can edit this later.)
+2. Copy the **Client ID**, then generate a **Client secret**.
+3. In Cloudflare: open the Pages project, go to **Settings → Variables and Secrets**, and add these for Production:
+   - `GITHUB_CLIENT_ID`: the client ID
+   - `GITHUB_CLIENT_SECRET`: the secret (choose **Encrypt**)
+4. Redeploy: **Deployments → … → Retry deployment**.
+
+### 3. Give someone admin access
+They need a free GitHub account. In the GitHub repo, go to **Settings → Collaborators → Add people**.
+Only people with write access to the repo can save changes, even though anyone can see the login button.
+
+### 4. Connect your own domain (svaranstillness.com)
+**Option A (recommended): move DNS to Cloudflare.** Keep the domain registered at GoDaddy.
+1. In Cloudflare, go to **Add a domain**, enter `svaranstillness.com`, and choose the Free plan.
+2. Cloudflare shows two nameservers. In GoDaddy, go to **My Products → Domain → DNS → Nameservers → Change → "I'll use my own nameservers"** and paste them in.
+3. Once it's active (minutes to a few hours), open the Pages project, go to **Custom domains → Set up a domain**, and add `svaranstillness.com`. Do the same for `www.svaranstillness.com`.
+4. HTTPS is set up automatically.
+
+**Option B: keep DNS at GoDaddy.** This only works for `www`. In GoDaddy DNS, add a CNAME record `www → <project>.pages.dev`, then add `www.svaranstillness.com` under the Pages project's Custom domains. The bare domain (without www) needs Option A.
+
+After the domain works, update the GitHub OAuth App callback URL to `https://svaranstillness.com/api/callback`.
+You can then cancel GoDaddy *hosting*. Keep the domain registration.
+
+## Using the admin panel
+1. Go to `https://svaranstillness.com/admin` and click **Login with GitHub**.
+2. Pick a section, for example **3. Sessions**.
+3. Edit the text. Leave a blank line between paragraphs.
+4. To replace a photo, click the photo field, then **Choose different image → Upload**.
+5. Click **Publish → Publish now**. The live site updates in about a minute.
+
+Every change is kept in GitHub history, so you can undo anything.
+
+## Enquiry form
+Sign up free at web3forms.com with info@svaranstillness.com. Then paste the access key in the admin panel under **9. Contact details and SEO → Web3Forms access key**.
+Until you do, the form opens WhatsApp with the visitor's details filled in.
+
+## Developer notes
+- Preview locally: `node build.mjs`, then serve `dist/` (for example `python -m http.server -d dist`).
+- After changing `css/styles.css` or `js/main.js`, bump the `?v=` number in `src/page.mjs`.
+- Don't edit `dist/`. It is rebuilt on every deploy.

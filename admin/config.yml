@@ -1,0 +1,163 @@
+# Decap CMS settings for /admin. Each "file" below is one editable section of the home page.
+
+backend:
+  name: github
+  repo: shubh0614/svara_and_stillness
+  branch: main
+  auth_endpoint: api/auth
+  commit_messages:
+    update: "Update {{slug}} via admin"
+    uploadMedia: "Upload {{path}} via admin"
+    deleteMedia: "Delete {{path}} via admin"
+
+# Lets you edit locally with `npx decap-server` (only used on localhost)
+local_backend: true
+
+site_url: https://svaranstillness.com
+display_url: https://svaranstillness.com
+logo_url: /favicon.svg
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: website
+    label: Website
+    description: "Changes go live about a minute after you click Publish. Leave a blank line between paragraphs."
+    editor:
+      preview: false
+    files:
+      - name: hero
+        label: "1. Top of page"
+        file: content/hero.json
+        fields:
+          - { label: Heading, name: title, widget: string }
+          - { label: Opening paragraph, name: lede, widget: text }
+          - { label: Second paragraph, name: sub, widget: text }
+          - { label: Button text, name: primaryButton, widget: string }
+          - { label: Link text, name: secondaryLink, widget: string }
+
+      - name: about
+        label: "2. About sound healing"
+        file: content/about.json
+        fields:
+          - { label: Photo, name: image, widget: image, hint: "Portrait photo, about 960 × 1200, under 300 KB." }
+          - { label: Photo description (for screen readers and Google), name: imageAlt, widget: string }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Opening line, name: lede, widget: text }
+          - { label: Main text, name: body, widget: text }
+          - { label: Mantra, name: mantra, widget: string, required: false }
+          - label: Quick facts
+            name: facts
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Value, name: value, widget: string }
+
+      - name: sessions
+        label: "3. Sessions"
+        file: content/sessions.json
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Introduction, name: intro, widget: text }
+          - label: Session types
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            hint: "These names also appear in the booking form's Session dropdown."
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Photo, name: image, widget: image, hint: "Landscape photo, about 1200 × 900, under 300 KB." }
+              - { label: Photo description, name: imageAlt, widget: string }
+              - label: Details (duration, group size…)
+                name: details
+                widget: list
+                required: false
+                field: { label: Detail, name: detail, widget: string }
+              - { label: Description, name: body, widget: text }
+              - { label: Tagline, name: tagline, widget: string, required: false }
+              - { label: Link text, name: linkText, widget: string }
+              - { label: WhatsApp message the link pre-fills, name: whatsappMessage, widget: string }
+
+      - name: visit
+        label: "4. What happens in a session"
+        file: content/visit.json
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Introduction, name: intro, widget: text }
+          - label: Steps
+            name: steps
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: body, widget: text }
+
+      - name: facilitator
+        label: "5. Your facilitator"
+        file: content/facilitator.json
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Opening line, name: lede, widget: text }
+          - { label: Main text, name: body, widget: text }
+          - { label: Quote, name: quote, widget: text, required: false }
+          - { label: Photo, name: image, widget: image, hint: "Portrait photo, about 960 × 1200, under 300 KB." }
+          - { label: Photo description, name: imageAlt, widget: string }
+
+      - name: instruments
+        label: "6. Instruments"
+        file: content/instruments.json
+        fields:
+          - { label: Small heading above, name: eyebrow, widget: string, required: false }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Introduction, name: intro, widget: text }
+          - label: Instruments
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Photo, name: image, widget: image, hint: "Landscape photo, about 1200 × 800, under 300 KB." }
+              - { label: Photo description, name: imageAlt, widget: string }
+              - { label: Show full width, name: wide, widget: boolean, default: false }
+
+      - name: faq
+        label: "7. Questions (FAQ)"
+        file: content/faq.json
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Introduction, name: intro, widget: text }
+          - label: Questions
+            name: items
+            widget: list
+            summary: "{{fields.question}}"
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Answer, name: answer, widget: text }
+
+      - name: book
+        label: "8. Book a session"
+        file: content/book.json
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Introduction, name: intro, widget: text }
+          - { label: Form title, name: formTitle, widget: string }
+          - { label: WhatsApp message the button pre-fills, name: whatsappMessage, widget: string }
+
+      - name: settings
+        label: "9. Contact details and SEO"
+        file: content/settings.json
+        fields:
+          - { label: Phone (as shown), name: phoneDisplay, widget: string }
+          - { label: WhatsApp number (digits with country code, e.g. 919019000800), name: whatsappNumber, widget: string, pattern: ["^[0-9]{8,15}$", "Digits only, including country code"] }
+          - { label: Email, name: email, widget: string }
+          - { label: Instagram username (without @), name: instagramHandle, widget: string }
+          - { label: City, name: city, widget: string }
+          - { label: State, name: region, widget: string }
+          - { label: Tagline (footer), name: tagline, widget: string }
+          - { label: Browser tab and Google title, name: siteTitle, widget: string }
+          - { label: Google description, name: metaDescription, widget: text }
+          - { label: Description when shared on WhatsApp or social media, name: shareDescription, widget: text }
+          - { label: Image when shared on WhatsApp or social media, name: shareImage, widget: image, hint: "1200 × 630." }
+          - { label: Web3Forms access key (enquiry form emails), name: web3formsKey, widget: string, required: false, hint: "Leave blank to send enquiries through WhatsApp." }

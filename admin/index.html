@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Svara and Stillness admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>window.CMS_MANUAL_INIT = true;</script>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
+  <script>
+    /* Log in through this site's own /api/auth, so it works on pages.dev and the custom domain alike */
+    CMS.init({ config: { backend: { base_url: window.location.origin } } });
+    CMS.registerPreviewStyle("/css/styles.css");
+  </script>
+</body>
+</html>

@@ -240,7 +240,7 @@
     var statusEl = form.querySelector("[data-status]");
     var submitBtn = form.querySelector("[data-submit]");
     var submitText = submitBtn.querySelector(".button__text");
-    var WHATSAPP = "919019000800";
+    var WHATSAPP = form.getAttribute("data-whatsapp");
 
     function fieldOf(input) { return input.closest(".field"); }
     function setError(input, show) {

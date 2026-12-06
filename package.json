@@ -1,0 +1,7 @@
+{
+  "name": "svara-and-stillness",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
